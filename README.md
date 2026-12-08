@@ -83,7 +83,7 @@ cargo run
 
 ### OCR Engine Build Modes
 
-By default, OCR Service compiles the bundled Tesseract 5.5.2 and Leptonica sources. This
+By default, OCR Service compiles the bundled Tesseract 5.5.5 and Leptonica sources. This
 requires no system Tesseract installation and remains the path used by `cargo build` and
 CI.
 
@@ -100,7 +100,7 @@ cargo run --no-default-features --features system-tesseract
 ```
 
 The system path links the Tesseract version provided by your package manager, which may
-differ from the bundled 5.5.2. Recognition output can therefore vary slightly between
+differ from the bundled 5.5.5. Recognition output can therefore vary slightly between
 the two paths.
 
 ### Running Tests
@@ -150,7 +150,7 @@ docker run -p 8080:8080 ocr-service
 docker build --build-arg TESSDATA_PATH=your/custom/path -t ocr-service .
 docker run -p 8080:8080 -e TESSDATA_PATH=your/custom/path ocr-service
 
-# To link the image against the distro's Tesseract instead of the bundled 5.5.2 sources
+# To link the image against the distro's Tesseract instead of the bundled 5.5.5 sources
 docker build --build-arg TESSERACT_FEATURE=system-tesseract -t ocr-service .
 ```
 
