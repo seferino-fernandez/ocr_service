@@ -1,8 +1,3 @@
-#![expect(
-    clippy::unwrap_used,
-    reason = "test scaffolding: a failure here means the setup itself is broken, and panicking reports that directly"
-)]
-
 use std::sync::Arc;
 use std::time::Duration;
 

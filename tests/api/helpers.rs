@@ -1,8 +1,3 @@
-#![expect(
-    clippy::unwrap_used,
-    reason = "test scaffolding: a failure here means the setup itself is broken, and panicking reports that directly"
-)]
-
 use std::fs::{self, File};
 use std::io::Write as _;
 use std::path::Path;
@@ -25,10 +20,6 @@ pub struct TestApp {
 impl TestApp {
     /// Builds a test app over the real environment configuration and the repository's
     /// `tesseract/` directory.
-    #[expect(
-        clippy::expect_used,
-        reason = "these tests cannot run without the repository's tesseract/ directory"
-    )]
     pub fn new() -> Self {
         // Loads the .env file located in the environment's current directory or its parents in sequence.
         // .env is used only for development, so a missing file is not an error.
